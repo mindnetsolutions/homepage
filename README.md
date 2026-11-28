@@ -25,6 +25,6 @@ The shared original design is in `_astro/Layout.D3oo_yX0.css`. Language-selector
 
 Serve the repository root with a static HTTP server, for example `python3 -m http.server 3000`, and open `http://localhost:3000/`. Root-relative asset URLs require HTTP serving rather than opening HTML files directly.
 
-For hosting, upload `index.html`, `_astro/`, `assets/`, `favicon.svg`, `social-preview.png`, `projekthistorie/`, `impressum/`, `datenschutz/`, `en/`, `fr/`, `es/`, and `it/` to the domain root. The `localization/`, `scripts/`, and `tests/` directories are development files and do not need to be deployed.
+For STRATO Apache hosting at `https://mindnet.solutions`, run `python3 scripts/package_strato.py` to create `dist/mindnet-strato.zip`. Upload the extracted contents, including `.htaccess`, to the webspace directory assigned to the domain. See [the STRATO deployment guide](hosting/STRATO.md) for the full procedure. The site is public and does not require a password. The archive contains only public files; source templates, Git metadata, tests, scripts and documentation are excluded.
 
 All editions retain the imported site's `noindex` setting and legal draft notices. The shared social-preview image remains the original German-language brand artwork. Translations preserve the stated working languages (German and English) and academic qualifications.
