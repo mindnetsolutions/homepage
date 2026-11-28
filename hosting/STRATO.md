@@ -1,8 +1,20 @@
 # Upload to STRATO webspace: https://mindnet.solutions
 
-This is a public static website for the webspace associated with `mindnet.solutions`. You can upload the files directly. No PHP, Node.js, database, Astro installation, or password login is required on the server.
+This is a public static website for the webspace associated with `mindnet.solutions`. You can upload the files directly. No PHP, Node.js, database, or Astro installation is required on the server, and visitors do not need a password. Uploading still requires your webspace's file-transfer login.
 
 The ZIP includes `.htaccess` for Apache directory settings; it does not enable password protection. Language directories contain real `index.html` files, so URL rewrites are not needed.
+
+## Deployment target
+
+| Setting | Value |
+| --- | --- |
+| Public website | `https://mindnet.solutions/` |
+| Hosting server supplied by the owner | `58355587.swh.strato-hosting.eu` |
+| Absolute webspace directory supplied by the owner | `/mnt/rid/55/87/58355587/htdocs` |
+
+Use the transfer protocol, port, and username shown for this webspace in your STRATO account. The hosting server is the transfer destination; visitors use `https://mindnet.solutions/`. The hostname and filesystem path do not provide login access by themselves.
+
+The absolute directory is a server filesystem path, not a URL prefix. Do not put it in HTML links or the language dropdown. This site's `.htaccess` needs no account-specific path because it uses neither authentication nor filesystem rewrite targets.
 
 ## 1. Prepare the upload ZIP
 
@@ -34,7 +46,7 @@ Git metadata, templates, translation catalogs, scripts, tests, and documentation
 
 ## 2. Find the domain's directory
 
-In your STRATO customer account, check which webspace directory is assigned to `mindnet.solutions`. Upload into that directory. Its physical name can be a subfolder of the webspace; what matters is that STRATO serves it as `https://mindnet.solutions/`.
+In your STRATO customer account, confirm that `mindnet.solutions` is assigned to `/mnt/rid/55/87/58355587/htdocs` (or to the matching directory shown in the account interface). Upload the ZIP contents into that directory. If your transfer login starts inside the webspace, its displayed `/` may already correspond to `htdocs`; check the remote directory before uploading rather than creating another `mnt/rid/...` tree.
 
 The site uses root-relative links such as `/assets/languages.js`. Do not deploy it at a URL such as `https://mindnet.solutions/homepage/` or add an extra `homepage` folder unless the domain is explicitly pointed at that folder.
 
