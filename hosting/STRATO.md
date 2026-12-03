@@ -24,7 +24,7 @@ Run locally with Python 3.10 or newer:
 python3 scripts/package_strato.py
 ```
 
-The command regenerates all 20 pages and creates `dist/mindnet-strato.zip`. File permissions in the ZIP are set to `0644` for serving by the webserver. It contains only the website files, directly at the archive root:
+The command regenerates all 20 pages and creates `dist/mindnet-strato.zip` with 31 public files, including five printable A4 CVs in `assets/cv/`. If website copy changed, first regenerate those PDFs with `node scripts/build_cvs.cjs` after `python3 scripts/localize.py` (see the README for browser prerequisites). File permissions in the ZIP are set to `0644` for serving by the webserver. It contains only the website files, directly at the archive root:
 
 ```text
 .htaccess
@@ -88,7 +88,7 @@ Also check `https://mindnet.solutions/fr/projekthistorie/`, `https://mindnet.sol
 - **Old website still appears:** check the domain's assigned directory, browser cache, and WordPress rewrite rules. `DirectoryIndex index.html` selects this site's homepage.
 - **Missing styles or language pages:** transfer the full archive contents, preserve directory names, and check that the domain serves this directory as `/`.
 
-Every edition currently retains the imported site's `noindex` setting and legal draft notices. Those settings remain a separate content/publication decision. Preparing or pushing the upload package does not upload it to STRATO.
+The archive includes the current legal notices in all five languages. Robots metadata in the source templates controls search indexing. Preparing or pushing the upload package does not upload it to STRATO.
 
 ## STRATO references
 

@@ -19,10 +19,12 @@ class StratoPackageTests(unittest.TestCase):
             packager.package(output)
             with ZipFile(output) as archive:
                 names = set(archive.namelist())
-                self.assertEqual(len(names), 26)
+                self.assertEqual(len(names), 31)
                 self.assertIn(".htaccess", names)
                 self.assertIn("index.html", names)
                 self.assertIn("assets/languages.js", names)
+                for language in ("de", "en", "fr", "es", "it"):
+                    self.assertIn(f"assets/cv/georg-szekely-{language}.pdf", names)
                 self.assertNotIn(b"AuthType", archive.read(".htaccess"))
                 for prefix in ("", "en/", "fr/", "es/", "it/"):
                     for page in ("index.html", "projekthistorie/index.html", "impressum/index.html", "datenschutz/index.html"):

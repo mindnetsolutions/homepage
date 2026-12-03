@@ -79,6 +79,8 @@ class Localizer(HTMLParser):
         parts = urlsplit(value)
         if parts.scheme or parts.netloc or not parts.path.startswith("/"):
             return value
+        if parts.path == "/assets/cv/georg-szekely-de.pdf":
+            return urlunsplit(("", "", f"/assets/cv/georg-szekely-{self.language}.pdf", parts.query, parts.fragment))
         paths = {route("de", page) for page in PAGES}
         if parts.path not in paths:
             return value

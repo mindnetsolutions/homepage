@@ -52,7 +52,7 @@ class LocalizationTests(unittest.TestCase):
                     self.assertEqual(doc.canonical, url)
                     self.assertEqual(doc.metas["og:url"], url)
                     self.assertTrue(doc.metas["og:locale"].startswith(lang + "_"))
-                    self.assertEqual(doc.metas["robots"], "noindex")
+                    self.assertEqual(doc.metas["robots"], "index, follow")
                     self.assertEqual(set(doc.alternates), set(EDITIONS) | {"x-default"})
                     self.assertIn(doc.select["id"], doc.labels)
                     self.assertIn(doc.select["aria-describedby"], doc.ids)
@@ -92,6 +92,14 @@ class LocalizationTests(unittest.TestCase):
                     self.assertIn("/" + prefix + "#" + section, doc.refs)
                 for legal in ("impressum/", "datenschutz/"):
                     self.assertIn("/" + prefix + legal, doc.refs)
+
+    def test_cv_downloads_match_the_page_language(self):
+        for lang, prefix in EDITIONS.items():
+            for page in ("index.html", "projekthistorie/index.html"):
+                with self.subTest(language=lang, page=page):
+                    doc = self.documents[ROOT / prefix / page]
+                    downloads = [ref for ref in doc.refs if ref.endswith(".pdf")]
+                    self.assertEqual(downloads, [f"/assets/cv/georg-szekely-{lang}.pdf"])
 
 
 if __name__ == "__main__":

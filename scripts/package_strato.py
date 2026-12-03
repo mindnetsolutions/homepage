@@ -14,6 +14,7 @@ from localize import LANGUAGES, PAGES, build, route
 def package(destination):
     build()
     files = {ROOT / name for name in (".htaccess", "favicon.svg", "social-preview.png")}
+    files.update(ROOT / "assets/cv" / f"georg-szekely-{language}.pdf" for language in LANGUAGES)
     for language in LANGUAGES:
         files.update(ROOT / route(language, page).lstrip("/") / "index.html" for page in PAGES)
     for directory in ("_astro", "assets"):
