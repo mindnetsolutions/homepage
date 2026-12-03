@@ -10,7 +10,7 @@ Static consulting website with German, English, French, Spanish, and Italian edi
 | Español | `/es/` |
 | Italiano | `/it/` |
 
-Each edition includes the homepage, project history (`projekthistorie/`), legal notice (`impressum/`), and privacy notice (`datenschutz/`). Existing German URLs remain valid. The language selector opens the equivalent page and preserves the current section and query string. Without JavaScript, language links are shown instead.
+Each edition includes the homepage, project history (`projekthistorie/`), legal notice (`impressum/`), and privacy notice (`datenschutz/`). Existing German URLs remain valid. Compact country-flag links open the equivalent page in each language, with a highlighted current language and accessible language names. JavaScript preserves the current section and query string; the links also navigate without JavaScript.
 
 ## Update the site
 

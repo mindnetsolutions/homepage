@@ -14,7 +14,7 @@ The ZIP includes `.htaccess` for Apache directory settings; it does not enable p
 
 Use the transfer protocol, port, and username shown for this webspace in your STRATO account. The hosting server is the transfer destination; visitors use `https://mindnet.solutions/`. The hostname and filesystem path do not provide login access by themselves.
 
-The absolute directory is a server filesystem path, not a URL prefix. Do not put it in HTML links or the language dropdown. This site's `.htaccess` needs no account-specific path because it uses neither authentication nor filesystem rewrite targets.
+The absolute directory is a server filesystem path, not a URL prefix. Do not put it in HTML links or the language flag links. This site's `.htaccess` needs no account-specific path because it uses neither authentication nor filesystem rewrite targets.
 
 ## 1. Prepare the upload ZIP
 
@@ -79,7 +79,7 @@ Open these addresses after the upload:
 | Español | https://mindnet.solutions/es/ |
 | Italiano | https://mindnet.solutions/it/ |
 
-Also check `https://mindnet.solutions/fr/projekthistorie/`, `https://mindnet.solutions/en/impressum/`, and `https://mindnet.solutions/it/datenschutz/`. Use the language dropdown on a subpage to confirm it stays on the corresponding page. Check that CSS, JavaScript, SVG and PNG files load.
+Also check `https://mindnet.solutions/fr/projekthistorie/`, `https://mindnet.solutions/en/impressum/`, and `https://mindnet.solutions/it/datenschutz/`. Use the language flag links on a subpage to confirm it stays on the corresponding page. Check that CSS, JavaScript, SVG and PNG files load.
 
 ## Troubleshooting
 

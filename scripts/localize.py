@@ -17,6 +17,13 @@ LANGUAGES = {
 }
 PAGES = ("index.html", "projekthistorie/index.html", "impressum/index.html", "datenschutz/index.html")
 ORIGIN = "https://mindnet.solutions"
+FLAGS = {
+    "de": '<rect width="30" height="20" fill="#ffce00"/><path fill="#d00" d="M0 0h30v13.33H0z"/><path d="M0 0h30v6.67H0z"/>',
+    "en": '<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
+    "fr": '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/>',
+    "es": '<path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/>',
+    "it": '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/>',
+}
 
 
 def route(language, page):
@@ -26,33 +33,17 @@ def route(language, page):
 
 
 def language_picker(language, page):
-    options = []
     links = []
     for code, (name, _, _) in LANGUAGES.items():
         url = route(code, page)
-        selected = " selected" if code == language else ""
-        options.append(f'<option value="{url}" lang="{code}"{selected}>{name}</option>')
         current = ' aria-current="page"' if code == language else ""
-        links.append(f'<a href="{url}" lang="{code}" hreflang="{code}"{current}>{name}</a>')
+        flag = f'<svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false">{FLAGS[code]}</svg>'
+        links.append(f'<a class="language-link" href="{url}" lang="{code}" hreflang="{code}" aria-label="{name}" title="{name}"{current}>{flag}</a>')
     label = LANGUAGES[language][2]
     return (
-        '<div class="language-picker">'
-        f'<label for="site-language">{label}</label>'
-        '<select id="site-language" class="language-select" aria-describedby="language-hint">'
-        + "".join(options) + '</select>'
-        f'<span id="language-hint" class="visually-hidden">{HINTS[language]}</span>'
-        '<noscript><style>.language-picker>label,.language-picker>select,.language-picker>span{display:none}</style>'
-        f'<div class="language-links" aria-label="{label}">' + "".join(links) + '</div></noscript></div>'
+        f'<div class="language-picker" role="group" aria-label="{label}">'
+        + "".join(links) + '</div>'
     )
-
-
-HINTS = {
-    "de": "Die Auswahl öffnet diese Seite in der gewählten Sprache.",
-    "en": "Selecting a language opens this page in that language.",
-    "fr": "La sélection ouvre cette page dans la langue choisie.",
-    "es": "La selección abre esta página en el idioma elegido.",
-    "it": "La selezione apre questa pagina nella lingua scelta.",
-}
 
 
 class Localizer(HTMLParser):
