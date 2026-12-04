@@ -90,6 +90,8 @@ class Localizer(HTMLParser):
                 attributes["content"] = ORIGIN + route(self.language, self.page)
             elif key in ("description", "og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description", "twitter:image:alt"):
                 attributes["content"] = self.translate(attributes["content"])
+        if tag == "nav" and attributes.get("aria-label") == "Hauptnavigation":
+            self.output.append(language_picker(self.language, self.page))
         for key in ("aria-label", "alt", "title"):
             if key in attributes:
                 attributes[key] = self.translate(attributes[key])
@@ -107,13 +109,7 @@ class Localizer(HTMLParser):
             for code in LANGUAGES:
                 self.output.append(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{route(code, self.page)}">')
             self.output.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}{route("de", self.page)}">')
-            self.output.append('<link rel="stylesheet" href="/assets/languages.css"><script src="/assets/languages.js" defer></script>')
-        if tag == "header":
-            # Insert next to the primary navigation, inside .header-inner.
-            previous = self.output.pop()
-            if previous != "</div>":
-                raise ValueError("Unexpected header template; review language picker placement")
-            self.output.extend((language_picker(self.language, self.page), previous))
+            self.output.append('<link rel="stylesheet" href="/assets/languages.css?v=2"><script src="/assets/languages.js" defer></script>')
         self.output.append(f"</{tag}>")
 
     def handle_data(self, text):
