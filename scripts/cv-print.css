@@ -1,0 +1,35 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; color: #172f40; font-family: Arial, sans-serif; font-size: 9.3pt; line-height: 1.32; }
+body { background: white; }
+.sheet { width: 210mm; height: 297mm; padding: 12mm 13mm 11mm; display: flex; flex-direction: column; }
+.masthead { border-top: 2mm solid #315d7e; padding-top: 6mm; padding-bottom: 5mm; border-bottom: .3mm solid #d5dfe6; }
+.eyebrow { font-size: 8pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1.3pt; color: #466d8a; margin: 0 0 2mm; }
+h1 { margin: 0 0 1.5mm; font-size: 25pt; line-height: 1.1; letter-spacing: -.5pt; }
+.degree { font-size: 11pt; font-weight: normal; }
+.role { margin: 0 0 3mm; font-size: 10.5pt; }
+.contact { display: flex; flex-wrap: wrap; gap: 1mm 4mm; font-size: 8.5pt; }
+a { color: #244e6e; text-decoration: none; }
+.summary { font-size: 9.5pt; margin: 4mm 0 5mm; }
+.columns { display: grid; grid-template-columns: 52mm 1fr; gap: 7mm; flex: 1; align-content: start; }
+aside { padding-right: 5mm; border-right: .25mm solid #d5dfe6; }
+h2 { color: #315d7e; text-transform: uppercase; font-size: 8.5pt; letter-spacing: .6pt; line-height: 1.35; margin: 0 0 3mm; }
+aside h2:not(:first-child) { margin-top: 5mm; }
+h3 { font-size: 9.4pt; line-height: 1.25; margin: 0; }
+p { margin: 1mm 0 0; }
+.skill { margin-bottom: 3mm; }
+.skill strong { font-size: 8.8pt; }
+.skill p, .study p, .certificate { font-size: 8.5pt; }
+.study { margin-bottom: 3mm; break-inside: avoid; }
+.study h3 { font-size: 8.8pt; }
+.period { font-size: 8pt; color: #526a7c; }
+.certificate { margin-bottom: 2.5mm; }
+.certificate strong { color: #526a7c; }
+.overlap { font-size: 8pt; color: #526a7c; margin: -1mm 0 3mm; }
+.job { margin: 0 0 3.2mm; break-inside: avoid; }
+.job .period { margin-bottom: .5mm; }
+.job .position { font-size: 8.8pt; }
+.job .detail { font-size: 8.7pt; color: #394f60; }
+footer { border-top: .25mm solid #d5dfe6; padding-top: 2.5mm; margin-top: 3mm; display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; }
+footer a { text-decoration: underline; text-underline-offset: 2pt; }
+@media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

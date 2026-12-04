@@ -1,0 +1,10 @@
+# STRATO Apache hosting: put this beside index.html in the domain's web root.
+# Language editions are real directories; no WordPress/front-controller rewrite.
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# Prevent direct downloads of Apache access/password files.
+<FilesMatch "^\.ht">
+    Require all denied
+</FilesMatch>
